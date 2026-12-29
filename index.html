@@ -1,11 +1,23 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Receipt Maker TZ</title>
-<style>body{font-family:Arial;background:#0f172a;color:#fff;margin:0;padding:16px}.box{max-width:560px;margin:auto;background:#1e293b;padding:20px;border-radius:16px}input{width:100%;padding:12px;margin:6px 0;border:0;border-radius:10px;box-sizing:border-box}.row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold;font-size:16px}.add{background:#334155}.sponsor{background:#facc15;color:#000;text-align:center;padding:12px;border-radius:10px;font-weight:bold}#receipt{background:#fff;color:#000;padding:16px;border-radius:10px;white-space:pre-wrap}</style></head>
-<body><div class="box"><div class="sponsor">YOUR SPONSOR HERE</div><h1>🧾 Receipt Maker</h1><p>Free for small businesses in Tanzania</p>
-<input id="biz" placeholder="Business name"><input id="cust" placeholder="Customer name"><div id="items"></div>
-<button class="add" onclick="addItem()">+ Add Item</button><h2 id="total">Total: TZS 0</h2><div id="receipt"></div>
-<button onclick="share()">Send on WhatsApp</button><button class="add" onclick="window.print()">Print / Save PDF</button><p>Powered by lokicaesarsu</p></div>
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Risiti Rahisi</title>
+<style>body{font-family:Arial;margin:15px;background:#f4f4f4}input,button{width:100%;padding:12px;margin:5px 0;font-size:16px;box-sizing:border-box}button{background:#0a7a42;color:#fff;border:0;border-radius:8px}.box{background:#fff;padding:15px;border-radius:10px}.ad{background:yellow;text-align:center;padding:20px;font-weight:bold;margin-bottom:10px}.del{width:auto;background:red;padding:4px 10px}</style></head>
+<body><div class="ad">TANGAZO LAKO HAPA<br>Advertise Here</div>
+<div class="box"><h2>🧾 Risiti Rahisi</h2>
+<input id="shop" placeholder="Jina la duka / Business name">
+<input id="phone" placeholder="Namba ya M-Pesa / simu">
+<input id="cust" placeholder="Mteja / Customer name">
+<hr>
+<input id="item" placeholder="Bidhaa / Item - Sukari">
+<input id="qty" type="number" placeholder="Idadi / Qty">
+<input id="price" type="number" placeholder="Bei / Price TZS">
+<button onclick="add()">+ Ongeza / Add Item</button>
+<ul id="list"></ul><h3 id="tot">Jumla: TZS 0</h3>
+<button onclick="share()">📲 Tuma WhatsApp</button>
+<button onclick="window.print()">🖨️ Chapisha / Print</button></div>
 <script>
-function addItem(){let d=document.createElement('div');d.className='row';d.innerHTML='<input placeholder="Item" class="n"><input placeholder="Qty" type="number" value="1" class="q"><input placeholder="Price" type="number" class="p">';items.appendChild(d);d.oninput=calc;calc()}
-function calc(){let t=0,lines=[];document.querySelectorAll('.row').forEach(r=>{let n=r.querySelector('.n').value,q=+r.querySelector('.q').value||0,p=+r.querySelector('.p').value||0;if(n){t+=q*p;lines.push(n+' x'+q+' = TZS '+(q*p).toLocaleString())}});total.textContent='Total: TZS '+t.toLocaleString();receipt.textContent=(biz.value||'My Business')+'\nCustomer: '+(cust.value||'-')+'\n'+new Date().toLocaleString()+'\n----------------\n'+lines.join('\n')+'\n----------------\nTOTAL: TZS '+t.toLocaleString()+'\nAsante!';return receipt.textContent}
-biz.oninput=cust.oninput=calc;function share(){window.open('https://wa.me/?text='+encodeURIComponent(calc()))}addItem();addItem();
+let total=0,items=[];
+shop.value=localStorage.shop||"";phone.value=localStorage.phone||"";
+function show(){tot.textContent="Jumla: TZS "+total.toLocaleString()}
+function add(){let i=item.value,q=+qty.value,p=+price.value;if(!i||!q||!p)return alert("Jaza bidhaa, idadi na bei");localStorage.shop=shop.value;localStorage.phone=phone.value;let s=q*p;total+=s;items.push(i+" x"+q+" = TZS "+s.toLocaleString());let li=document.createElement("li");li.innerHTML=items[items.length-1]+" <button class=del>X</button>";li.querySelector("button").onclick=()=>{total-=s;items=items.filter(x=>x!=li.textContent.slice(0,-2));li.remove();show()};list.appendChild(li);item.value=qty.value=price.value="";show()}
+function share(){let t="*"+(shop.value||"Duka")+"*\nMteja: "+cust.value+"\n"+items.join("\n")+"\n*Jumla: TZS "+total.toLocaleString()+"*\nLipa M-Pesa: "+phone.value+"\nAsante!";window.open("https://wa.me/?text="+encodeURIComponent(t))}
 </script></body></html>
