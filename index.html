@@ -1,8 +1,11 @@
-<!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>my website</title>
-<style>body{font-family:sans-serif;text-align:center;padding:50px;background:#111;color:#fff}</style>
-</head><body>
-<h1>🚀 my website</h1>
-<p>Built with PhoneDev Kit, on a phone only.</p>
-</body></html>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Receipt Maker TZ</title>
+<style>body{font-family:Arial;background:#0f172a;color:#fff;margin:0;padding:16px}.box{max-width:560px;margin:auto;background:#1e293b;padding:20px;border-radius:16px}input{width:100%;padding:12px;margin:6px 0;border:0;border-radius:10px;box-sizing:border-box}.row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold;font-size:16px}.add{background:#334155}.sponsor{background:#facc15;color:#000;text-align:center;padding:12px;border-radius:10px;font-weight:bold}#receipt{background:#fff;color:#000;padding:16px;border-radius:10px;white-space:pre-wrap}</style></head>
+<body><div class="box"><div class="sponsor">YOUR SPONSOR HERE</div><h1>🧾 Receipt Maker</h1><p>Free for small businesses in Tanzania</p>
+<input id="biz" placeholder="Business name"><input id="cust" placeholder="Customer name"><div id="items"></div>
+<button class="add" onclick="addItem()">+ Add Item</button><h2 id="total">Total: TZS 0</h2><div id="receipt"></div>
+<button onclick="share()">Send on WhatsApp</button><button class="add" onclick="window.print()">Print / Save PDF</button><p>Powered by lokicaesarsu</p></div>
+<script>
+function addItem(){let d=document.createElement('div');d.className='row';d.innerHTML='<input placeholder="Item" class="n"><input placeholder="Qty" type="number" value="1" class="q"><input placeholder="Price" type="number" class="p">';items.appendChild(d);d.oninput=calc;calc()}
+function calc(){let t=0,lines=[];document.querySelectorAll('.row').forEach(r=>{let n=r.querySelector('.n').value,q=+r.querySelector('.q').value||0,p=+r.querySelector('.p').value||0;if(n){t+=q*p;lines.push(n+' x'+q+' = TZS '+(q*p).toLocaleString())}});total.textContent='Total: TZS '+t.toLocaleString();receipt.textContent=(biz.value||'My Business')+'\nCustomer: '+(cust.value||'-')+'\n'+new Date().toLocaleString()+'\n----------------\n'+lines.join('\n')+'\n----------------\nTOTAL: TZS '+t.toLocaleString()+'\nAsante!';return receipt.textContent}
+biz.oninput=cust.oninput=calc;function share(){window.open('https://wa.me/?text='+encodeURIComponent(calc()))}addItem();addItem();
+</script></body></html>
